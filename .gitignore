@@ -1,0 +1,296 @@
+# =========================================================
+# DEPENDENCIES
+# =========================================================
+
+node_modules/
+**/node_modules/
+
+.pnpm-store/
+.yarn/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+
+# =========================================================
+# BUILD / PRODUCTION OUTPUT
+# =========================================================
+
+dist/
+**/dist/
+
+build/
+**/build/
+
+out/
+**/out/
+
+.next/
+**/.next/
+
+.nuxt/
+**/.nuxt/
+
+.svelte-kit/
+**/.svelte-kit/
+
+.astro/
+**/.astro/
+
+.vite/
+**/.vite/
+
+.cache/
+**/.cache/
+
+
+# =========================================================
+# ENVIRONMENT VARIABLES / SECRETS
+# =========================================================
+
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example environment files
+!.env.example
+!.env.local.example
+!.env.development.example
+!.env.production.example
+
+
+# =========================================================
+# LOGS
+# =========================================================
+
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+logs/
+**/logs/
+
+
+# =========================================================
+# TEST / COVERAGE
+# =========================================================
+
+coverage/
+**/coverage/
+
+.nyc_output/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+.junit/
+test-results/
+
+
+# =========================================================
+# TYPESCRIPT
+# =========================================================
+
+*.tsbuildinfo
+
+
+# =========================================================
+# DATABASE / LOCAL DATABASE FILES
+# =========================================================
+
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+
+# Keep database migrations/schema files!
+# Do NOT ignore:
+# prisma/migrations/
+# prisma/schema.prisma
+
+
+# =========================================================
+# UPLOADS / USER GENERATED LOCAL FILES
+# =========================================================
+
+uploads/
+**/uploads/
+
+tmp/
+temp/
+**/tmp/
+**/temp/
+
+
+# =========================================================
+# IDE / EDITORS
+# =========================================================
+
+.idea/
+*.iml
+
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+*.swp
+*.swo
+*.swn
+
+.project
+.classpath
+.settings/
+
+
+# =========================================================
+# OPERATING SYSTEM FILES
+# =========================================================
+
+.DS_Store
+.DS_Store?
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+
+# =========================================================
+# CACHE FILES
+# =========================================================
+
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.turbo/
+.nx/
+.yarn/cache/
+
+
+# =========================================================
+# PACKAGE MANAGER FILES
+# =========================================================
+
+.npm/
+.npmrc.local
+
+
+# =========================================================
+# SERVERLESS / CLOUD BUILD OUTPUT
+# =========================================================
+
+.vercel/
+.netlify/
+.serverless/
+
+
+# =========================================================
+# DOCKER LOCAL OVERRIDES
+# =========================================================
+
+docker-compose.override.yml
+docker-compose.local.yml
+
+
+# =========================================================
+# PYTHON / DJANGO
+# =========================================================
+
+*.egg
+*.egg-info/
+.eggs/
+
+.pytest_cache/
+.mypy_cache/
+
+media/
+staticfiles/
+
+
+# =========================================================
+# JAVA / SPRING BOOT (IF USED)
+# =========================================================
+
+target/
+**/target/
+
+.class
+*.class
+
+*.jar
+*.war
+
+.gradle/
+.gradle-cache/
+
+# =========================================================
+# GENERATED / TEMPORARY FILES
+# =========================================================
+
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+
+*.pid
+*.seed
+
+crash.log
+debug.log
+
+
+# =========================================================
+# LOCAL CONFIGURATION
+# =========================================================
+
+*.local
+*.local.json
+
+# Keep important example/config templates
+!.example
+!.example.json
+
+
+# =========================================================
+# GENERATED DOCUMENTATION / REPORTS
+# =========================================================
+
+reports/
+**/reports/
+
+
+# =========================================================
+# MAC / WINDOWS / LINUX
+# =========================================================
+
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+.nfs*
+
+
+# =========================================================
+# OPTIONAL: AI / TOOLING LOCAL FILES
+# =========================================================
+
+.claude/
+.cursor/
+.windsurf/
