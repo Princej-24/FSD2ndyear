@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Help Desk</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            background: #111827;
+            border-bottom: 1px solid #334155;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: #7c3aed;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            color: white;
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .status {
+            background: #052e16;
+            color: #4ade80;
+            border: 1px solid #166534;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+
+        /* MAIN */
+
+        .container {
+            width: 86%;
+            max-width: 1150px;
+            margin: 45px auto;
+        }
+
+
+        /* HERO */
+
+        .hero {
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #a78bfa;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+
+        /* FORM SECTION */
+
+        .form-card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            color: white;
+            font-size: 22px;
+        }
+
+        .section-title span {
+            color: #a78bfa;
+            font-size: 13px;
+        }
+
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .input-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #cbd5e1;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            background: #0f172a;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.15);
+        }
+
+        textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+
+        /* BUTTON */
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #7c3aed;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #8b5cf6;
+            transform: translateY(-1px);
+        }
+
+
+        /* REQUEST HEADER */
+
+        .requests-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .requests-header h2 {
+            color: white;
+            font-size: 25px;
+        }
+
+        .requests-header p {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+
+        /* REQUEST CARDS */
+
+        #requestsList {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .request {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            padding: 20px;
+            transition: 0.2s;
+        }
+
+        .request:hover {
+            border-color: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        .request-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .request h3 {
+            color: white;
+            font-size: 18px;
+        }
+
+        .request-id {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .request p {
+            color: #94a3b8;
+            font-size: 14px;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .request strong {
+            color: #cbd5e1;
+        }
+
+
+        /* PRIORITY */
+
+        .priority {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .priority-high {
+            background: #450a0a;
+            color: #f87171;
+        }
+
+        .priority-medium {
+            background: #422006;
+            color: #fbbf24;
+        }
+
+        .priority-low {
+            background: #052e16;
+            color: #4ade80;
+        }
+
+
+        /* ACTION BUTTONS */
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .actions button {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .edit {
+            background: #1e3a8a;
+            color: #93c5fd;
+        }
+
+        .delete {
+            background: #450a0a;
+            color: #fca5a5;
+        }
+
+        .edit:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .delete:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+
+        /* EMPTY STATE */
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 45px;
+            border: 1px dashed #475569;
+            border-radius: 15px;
+            color: #64748b;
+        }
+
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            margin-top: 50px;
+            border-top: 1px solid #1e293b;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+
+            .topbar {
+                padding: 15px 5%;
+            }
+
+            .status {
+                display: none;
+            }
+
+            .container {
+                width: 92%;
+                margin-top: 30px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .input-group.full {
+                grid-column: auto;
+            }
+
+            .submit-btn {
+                grid-column: auto;
+            }
+
+            #requestsList {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🎓
+            </div>
+
+            <div>
+
+                <h2>Campus Desk</h2>
+
+                <p>Student Support Portal</p>
+
+            </div>
+
+        </div>
+
+        <div class="status">
+            ● System Online
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <h1>
+                How can we <span>help?</span>
+            </h1>
+
+            <p>
+                Report a campus issue and our support team will
+                help you get it resolved.
+            </p>
+
+        </section>
+
+
+
+        <!-- REQUEST FORM -->
+
+        <section class="form-card">
+
+            <div class="section-title">
+
+                <h2>Submit a Request</h2>
+
+                <span>All fields are required</span>
+
+            </div>
+
+
+            <form id="requestForm">
+
+
+                <div class="input-group">
+
+                    <label>Student Name</label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your college email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Issue Category</label>
+
+                    <select id="category" required>
+
+                        <option value="">
+                            Choose a category
+                        </option>
+
+                        <option value="Electrical">
+                            Electrical
+                        </option>
+
+                        <option value="Mechanical">
+                            Mechanical
+                        </option>
+
+                        <option value="Computer">
+                            Computer
+                        </option>
+
+                        <option value="Classroom">
+                            Classroom
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Priority Level</label>
+
+                    <select id="priority" required>
+
+                        <option value="">
+                            Choose priority
+                        </option>
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium">
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group full">
+
+                    <label>Problem Description</label>
+
+                    <textarea
+                        id="description"
+                        placeholder="Describe the problem clearly..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    + Submit Campus Request
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- REQUESTS -->
+
+        <section>
+
+            <div class="requests-header">
+
+                <div>
+
+                    <h2>Recent Requests</h2>
+
+                    <p>
+                        Track the issues submitted by students
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div id="requestsList"></div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <footer>
+
+        Campus Help Desk • Student Support System
+
+    </footer>
+
+
+
+    <script>
+
+
+        const form =
+            document.getElementById("requestForm");
+
+
+        const requestsList =
+            document.getElementById("requestsList");
+
+
+
+        // GET ALL REQUESTS
+
+        async function getRequests() {
+
+            const response =
+                await fetch("/api/requests");
+
+            const requests =
+                await response.json();
+
+            displayRequests(requests);
+
+        }
+
+
+
+        // DISPLAY REQUESTS
+
+        function displayRequests(requests) {
+
+            requestsList.innerHTML = "";
+
+
+            if (requests.length === 0) {
+
+                requestsList.innerHTML = `
+                    <div class="empty">
+                        <h3>No requests yet</h3>
+
+                        <p>
+                            Submit your first campus request above.
+                        </p>
+                    </div>
+                `;
+
+                return;
+            }
+
+
+            requests.forEach(request => {
+
+
+                let priorityClass = "priority-low";
+
+
+                if (request.priority === "High") {
+
+                    priorityClass = "priority-high";
+
+                }
+                else if (request.priority === "Medium") {
+
+                    priorityClass = "priority-medium";
+
+                }
+
+
+                const div =
+                    document.createElement("div");
+
+
+                div.className = "request";
+
+
+                div.innerHTML = `
+
+                    <div class="request-top">
+
+                        <div>
+
+                            <h3>
+                                ${request.studentName}
+                            </h3>
+
+                            <span class="request-id">
+                                Request #${request.id}
+                            </span>
+
+                        </div>
+
+                        <span class="priority ${priorityClass}">
+                            ${request.priority}
+                        </span>
+
+                    </div>
+
+
+                    <p>
+                        <strong>Email:</strong>
+                        ${request.email}
+                    </p>
+
+
+                    <p>
+                        <strong>Category:</strong>
+                        ${request.category}
+                    </p>
+
+
+                    <p>
+                        <strong>Issue:</strong>
+                        ${request.description}
+                    </p>
+
+
+                    <div class="actions">
+
+                        <button
+                            class="edit"
+                            onclick="editRequest(${request.id})"
+                        >
+                            Edit
+                        </button>
+
+
+                        <button
+                            class="delete"
+                            onclick="deleteRequest(${request.id})"
+                        >
+                            Delete
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                requestsList.appendChild(div);
+
+            });
+
+        }
+
+
+
+        // POST REQUEST
+
+        form.addEventListener(
+            "submit",
+            async (event) => {
+
+                event.preventDefault();
+
+
+                const requestData = {
+
+                    studentName:
+                        document.getElementById(
+                            "studentName"
+                        ).value,
+
+                    email:
+                        document.getElementById(
+                            "email"
+                        ).value,
+
+                    category:
+                        document.getElementById(
+                            "category"
+                        ).value,
+
+                    description:
+                        document.getElementById(
+                            "description"
+                        ).value,
+
+                    priority:
+                        document.getElementById(
+                            "priority"
+                        ).value
+
+                };
+
+
+                await fetch(
+                    "/api/requests",
+                    {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body:
+                            JSON.stringify(
+                                requestData
+                            )
+
+                    }
+                );
+
+
+                form.reset();
+
+                getRequests();
+
+            }
+        );
+
+
+
+        // DELETE REQUEST
+
+        async function deleteRequest(id) {
+
+            await fetch(
+                `/api/requests/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+            getRequests();
+
+        }
+
+
+
+        // EDIT / PUT REQUEST
+
+        async function editRequest(id) {
+
+
+            const response =
+                await fetch(
+                    `/api/requests/${id}`
+                );
+
+
+            const request =
+                await response.json();
+
+
+
+            const studentName =
+                prompt(
+                    "Student Name:",
+                    request.studentName
+                );
+
+
+            if (studentName === null) return;
+
+
+
+            const email =
+                prompt(
+                    "Email:",
+                    request.email
+                );
+
+
+            if (email === null) return;
+
+
+
+            const category =
+                prompt(
+                    "Category:",
+                    request.category
+                );
+
+
+            if (category === null) return;
+
+
+
+            const description =
+                prompt(
+                    "Description:",
+                    request.description
+                );
+
+
+            if (description === null) return;
+
+
+
+            const priority =
+                prompt(
+                    "Priority:",
+                    request.priority
+                );
+
+
+            if (priority === null) return;
+
+
+
+            const updatedRequest = {
+
+                studentName:
+                    studentName,
+
+                email:
+                    email,
+
+                category:
+                    category,
+
+                description:
+                    description,
+
+                priority:
+                    priority
+
+            };
+
+
+
+            await fetch(
+                `/api/requests/${id}`,
+                {
+
+                    method: "PUT",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            updatedRequest
+                        )
+
+                }
+            );
+
+
+            getRequests();
+
+        }
+
+
+
+        // LOAD REQUESTS
+
+        getRequests();
+
+
+    </script>
+
+
+</body>
+
+</html>
